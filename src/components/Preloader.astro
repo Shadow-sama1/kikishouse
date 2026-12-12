@@ -1,0 +1,27 @@
+---
+import { Image } from "astro:assets";
+import preloader from "../assets/preloader.png";
+---
+
+<div class="preloader" data-preloader aria-hidden="true" aria-busy="true">
+  <div class="preloader__inner">
+    <Image
+      src={preloader}
+      alt=""
+      width={320}
+      height={320}
+      loading="eager"
+      fetchpriority="high"
+      class="preloader__image"
+    />
+    <p>KIKI'S HOUSE</p>
+  </div>
+</div>
+
+<noscript>
+  <style>
+    .preloader {
+      display: none !important;
+    }
+  </style>
+</noscript>

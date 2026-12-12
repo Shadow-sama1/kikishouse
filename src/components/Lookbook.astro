@@ -1,0 +1,63 @@
+---
+import { Image } from "astro:assets";
+import lookbookOne from "../assets/lookbook/lookbook-one.svg";
+import lookbookTwo from "../assets/lookbook/lookbook-two.svg";
+import lookbookThree from "../assets/lookbook/lookbook-three.svg";
+import lookbookFour from "../assets/lookbook/lookbook-four.svg";
+
+const slides = [
+  {
+    image: lookbookOne,
+    alt: "Model-inspired editorial in a hot pink statement outfit",
+    label: "01 / THE COLOR STORY",
+  },
+  {
+    image: lookbookTwo,
+    alt: "Model-inspired editorial in a cobalt co-ord",
+    label: "02 / STREET ENERGY",
+  },
+  {
+    image: lookbookThree,
+    alt: "Model-inspired editorial in a sunshine yellow look",
+    label: "03 / SUN-KISSED",
+  },
+  {
+    image: lookbookFour,
+    alt: "Model-inspired editorial in a black and pink dress",
+    label: "04 / AFTER DARK",
+  },
+];
+---
+
+<section class="lookbook section section--sun" aria-labelledby="lookbook-title">
+  <div class="shell">
+    <div class="lookbook__heading">
+      <div>
+        <p class="eyebrow">The lookbook</p>
+        <h2 id="lookbook-title">Dress for the <span>moment.</span></h2>
+      </div>
+      <div class="slider-controls" aria-label="Lookbook controls">
+        <button type="button" data-slider-prev aria-label="Previous look">←</button>
+        <button type="button" data-slider-next aria-label="Next look">→</button>
+      </div>
+    </div>
+
+    <div class="lookbook-slider" data-lookbook-slider tabindex="0" aria-label="Kiki's House lookbook">
+      {
+        slides.map((slide, index) => (
+          <figure class={index === 0 ? "is-active" : ""} data-slide>
+            <Image
+              src={slide.image}
+              alt={slide.alt}
+              width={900}
+              height={1100}
+              loading="lazy"
+              sizes="(max-width: 767px) 88vw, 70vw"
+            />
+            <figcaption>{slide.label}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

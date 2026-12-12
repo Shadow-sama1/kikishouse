@@ -1,0 +1,16 @@
+{
+  "name": "Kiki's House",
+  "short_name": "Kiki's House",
+  "description": "Bold, comfy, built-to-last fashion for the young and fearless.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF8EE",
+  "theme_color": "#FF3D8B",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

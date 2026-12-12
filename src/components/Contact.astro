@@ -1,0 +1,54 @@
+---
+import { createWhatsAppUrl, defaultOrderMessage } from "../utils/whatsapp";
+---
+
+<section class="contact section section--sun" id="contact" data-section>
+  <div class="shell contact__layout">
+    <div class="contact__copy">
+      <p class="eyebrow">Contact Kiki's House</p>
+      <h2>Say hello.<br /><span>Let's make it yours.</span></h2>
+      <p>
+        Questions, custom requests, or ready to order? Send a note or chat with
+        us directly.
+      </p>
+      <a
+        class="button button--ink"
+        href={createWhatsAppUrl(defaultOrderMessage)}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Chat on WhatsApp
+      </a>
+      <div class="contact__socials" aria-label="Social media">
+        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+    </div>
+
+    <form class="contact-form" data-contact-form novalidate>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" />
+        <span class="field-error" data-error-for="name"></span>
+      </div>
+      <div class="field">
+        <label for="contact">Email or phone</label>
+        <input id="contact" name="contact" type="text" autocomplete="email" required minlength="5" maxlength="120" />
+        <span class="field-error" data-error-for="contact"></span>
+      </div>
+      <div class="field">
+        <label for="message">What can we help with?</label>
+        <textarea id="message" name="message" rows="5" required minlength="10" maxlength="1000"></textarea>
+        <span class="field-error" data-error-for="message"></span>
+      </div>
+      <div class="honeypot" aria-hidden="true">
+        <label for="website">Website</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <button class="button button--cobalt" type="submit" data-submit-button>
+        Send your message
+      </button>
+      <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>

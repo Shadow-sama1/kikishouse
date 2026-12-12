@@ -1,0 +1,65 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Preloader from "../components/Preloader.astro";
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/Hero.astro";
+import Marquee from "../components/Marquee.astro";
+import About from "../components/About.astro";
+import Collections from "../components/Collections.astro";
+import Lookbook from "../components/Lookbook.astro";
+import WhyUs from "../components/WhyUs.astro";
+import HowToOrder from "../components/HowToOrder.astro";
+import Testimonials from "../components/Testimonials.astro";
+import FAQ from "../components/FAQ.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import { products } from "../data/products";
+
+const siteUrl = import.meta.env.PUBLIC_SITE_URL || "https://kikishouse.example";
+---
+
+<BaseLayout>
+  <Preloader />
+  <Navbar />
+  <main>
+    <Hero />
+    <Marquee />
+    <About />
+    <Collections />
+    <Lookbook />
+    <WhyUs />
+    <HowToOrder />
+    <Testimonials />
+    <FAQ />
+    <Contact />
+  </main>
+  <Footer />
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "Kiki's House Collection",
+      itemListElement: products.map((product, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "Product",
+          name: product.name,
+          description: product.description,
+          category: product.category,
+          image: new URL(product.image.src, siteUrl).toString(),
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "NGN",
+            availability: "https://schema.org/InStock",
+            url: `${siteUrl}/#collections`,
+          },
+        },
+      })),
+    })}
+  />
+  <script>
+    import "../scripts/site";
+  </script>
+</BaseLayout>

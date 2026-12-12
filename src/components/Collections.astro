@@ -1,0 +1,80 @@
+---
+import { Image } from "astro:assets";
+import { products, type ProductCategory } from "../data/products";
+import { createWhatsAppUrl } from "../utils/whatsapp";
+
+const categories: Array<"All" | ProductCategory> = [
+  "All",
+  "Dresses",
+  "Sets",
+  "Tops",
+  "Outerwear",
+];
+---
+
+<section class="collections section section--cobalt" id="collections" data-section>
+  <div class="shell">
+    <div class="section-heading section-heading--light">
+      <p class="eyebrow">The current drop</p>
+      <h2>Pieces with <span>main-character</span> energy.</h2>
+      <p>Pick a category, find your fit, and send your order straight to us.</p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filter collection">
+      {
+        categories.map((category, index) => (
+          <button
+            type="button"
+            class={index === 0 ? "is-active" : ""}
+            data-filter={category}
+            aria-pressed={index === 0 ? "true" : "false"}
+          >
+            {category}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="product-grid" data-product-grid>
+      {
+        products.map((product, index) => (
+          <article
+            class="product-card"
+            data-category={product.category}
+            style={`--card-index: ${index}`}
+          >
+            {product.badge && <span class="product-card__badge">{product.badge}</span>}
+            <div class="product-card__image">
+              <Image
+                src={product.image}
+                alt={product.alt}
+                width={640}
+                height={760}
+                loading="lazy"
+                sizes="(max-width: 639px) 92vw, (max-width: 1023px) 48vw, 30vw"
+              />
+            </div>
+            <div class="product-card__body">
+              <p class="product-card__category">{product.category}</p>
+              <h3>{product.name}</h3>
+              <p>{product.description}</p>
+              <div class="product-card__footer">
+                <span>{product.price}</span>
+                <a
+                  href={createWhatsAppUrl(
+                    `Hello Kiki's House! I'd like to order ${product.name}.`,
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Order ${product.name} on WhatsApp`}
+                >
+                  Order this
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

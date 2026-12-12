@@ -1,0 +1,33 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.svg";
+---
+
+<footer class="footer">
+  <div class="shell footer__grid">
+    <div>
+      <a class="brand brand--footer" href="#home" aria-label="Kiki's House, go to home">
+        <Image src={logo} alt="" width={52} height={52} loading="lazy" />
+        <span>Kiki's House</span>
+      </a>
+      <p>Our Wears Never Wear You Down.</p>
+    </div>
+    <div>
+      <h2>Explore</h2>
+      <a href="#collections">Collections</a>
+      <a href="#about">About</a>
+      <a href="#order">How to Order</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div>
+      <h2>Follow</h2>
+      <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="shell footer__bottom">
+    <p>© {new Date().getFullYear()} Kiki's House. All rights reserved.</p>
+    <a href="#home">Back to top ↑</a>
+  </div>
+</footer>

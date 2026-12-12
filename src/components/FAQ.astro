@@ -1,0 +1,83 @@
+---
+const faqs = [
+  {
+    question: "How do I choose my size?",
+    answer:
+      "Tell us your usual size and the measurements that matter to you. We’ll guide you to the best fit before you pay.",
+  },
+  {
+    question: "Do you deliver?",
+    answer:
+      "Yes. Delivery options and rates depend on your location. We’ll confirm the available service and estimated timing on WhatsApp.",
+  },
+  {
+    question: "How can I pay?",
+    answer:
+      "We’ll confirm available payment methods and your order total with you directly before dispatch.",
+  },
+  {
+    question: "Can I return an item?",
+    answer:
+      "Return eligibility depends on the item and reason. Contact us promptly with your order details so we can help.",
+  },
+  {
+    question: "Can I request a custom order?",
+    answer:
+      "Yes. Send us your idea, preferred colors, size, and deadline on WhatsApp. We’ll confirm whether it can be made and provide a quote.",
+  },
+];
+---
+
+<section class="faq section section--cobalt" id="faq" data-section>
+  <div class="shell faq__layout">
+    <div class="section-heading section-heading--light">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions?<br /><span>We got you.</span></h2>
+      <p>Still unsure? Send us a message and a real person will help.</p>
+    </div>
+
+    <div class="accordion" data-accordion>
+      {
+        faqs.map((faq, index) => (
+          <article class="accordion__item">
+            <h3>
+              <button
+                type="button"
+                aria-expanded={index === 0 ? "true" : "false"}
+                aria-controls={`faq-panel-${index}`}
+                id={`faq-button-${index}`}
+              >
+                {faq.question}<span aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div
+              class="accordion__panel"
+              id={`faq-panel-${index}`}
+              role="region"
+              aria-labelledby={`faq-button-${index}`}
+              hidden={index !== 0 ? true : undefined}
+            >
+              <p>{faq.answer}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    })}
+  />
+</section>

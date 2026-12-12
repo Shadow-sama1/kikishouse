@@ -1,0 +1,68 @@
+---
+import { Image } from "astro:assets";
+import heroDress from "../assets/products/hero-dress.svg";
+import colorblockSet from "../assets/products/colorblock-set.svg";
+import streetJacket from "../assets/products/street-jacket.svg";
+import { createWhatsAppUrl, defaultOrderMessage } from "../utils/whatsapp";
+---
+
+<section class="hero section section--pink" id="home" data-section>
+  <div class="hero__grid shell">
+    <div class="hero__copy">
+      <p class="eyebrow">Independent fashion · Made for real life</p>
+      <h1>Wear bold.<br /><span>Live louder.</span></h1>
+      <p class="hero__slogan">Our Wears Never Wear You Down.</p>
+      <p class="hero__description">
+        Bold, comfy, built-to-last fashion for the young and fearless.
+      </p>
+      <div class="hero__actions">
+        <a
+          class="button button--ink"
+          href={createWhatsAppUrl(defaultOrderMessage)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Make Your Order
+        </a>
+        <a class="text-link" href="#collections">See Collections <span>↓</span></a>
+      </div>
+    </div>
+
+    <div class="hero__collage" aria-label="Kiki's House statement fashion collage">
+      <div class="hero__shape hero__shape--sun"></div>
+      <div class="hero__image hero__image--main">
+        <Image
+          src={heroDress}
+          alt="Pink and cobalt Kiki Pop mini dress"
+          width={760}
+          height={920}
+          loading="eager"
+          fetchpriority="high"
+          sizes="(max-width: 767px) 86vw, 42vw"
+        />
+      </div>
+      <div class="hero__image hero__image--small hero__image--top">
+        <Image
+          src={colorblockSet}
+          alt="Pink and yellow color-block co-ord set"
+          width={420}
+          height={520}
+          loading="eager"
+          sizes="(max-width: 767px) 38vw, 16vw"
+        />
+      </div>
+      <div class="hero__image hero__image--small hero__image--bottom">
+        <Image
+          src={streetJacket}
+          alt="Cobalt statement jacket"
+          width={420}
+          height={520}
+          loading="eager"
+          sizes="(max-width: 767px) 36vw, 15vw"
+        />
+      </div>
+      <span class="sticker sticker--sun hero__sticker hero__sticker--one">NEW DROP</span>
+      <span class="sticker sticker--cream hero__sticker hero__sticker--two">MADE TO LAST</span>
+    </div>
+  </div>
+</section>

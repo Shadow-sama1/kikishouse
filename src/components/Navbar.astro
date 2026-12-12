@@ -1,0 +1,82 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.svg";
+import { createWhatsAppUrl, defaultOrderMessage } from "../utils/whatsapp";
+
+const links = [
+  ["home", "Home"],
+  ["collections", "Collections"],
+  ["about", "About"],
+  ["order", "How to Order"],
+  ["faq", "FAQ"],
+  ["contact", "Contact"],
+];
+---
+
+<header class="site-header" data-header>
+  <nav class="navbar shell" aria-label="Main navigation">
+    <a class="brand" href="#home" aria-label="Kiki's House, go to home" data-logo-link>
+      <Image src={logo} alt="" width={44} height={44} loading="eager" />
+      <span>Kiki's House</span>
+    </a>
+
+    <div class="desktop-nav">
+      {
+        links.map(([id, label]) => (
+          <a href={`#${id}`} data-nav-link={id}>{label}</a>
+        ))
+      }
+    </div>
+
+    <a
+      class="button button--sun nav-order"
+      href={createWhatsAppUrl(defaultOrderMessage)}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Make Your Order
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-toggle
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu aria-hidden="true">
+    <div class="mobile-menu__inner">
+      <p class="eyebrow">Pick your statement piece</p>
+      {
+        links.map(([id, label], index) => (
+          <a href={`#${id}`} data-nav-link={id} data-menu-link>
+            <span>0{index + 1}</span>{label}
+          </a>
+        ))
+      }
+      <a
+        class="button button--sun"
+        href={createWhatsAppUrl(defaultOrderMessage)}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-menu-link
+      >
+        Make Your Order
+      </a>
+    </div>
+  </div>
+  <a
+    class="floating-order"
+    href={createWhatsAppUrl(defaultOrderMessage)}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <span aria-hidden="true">↗</span>
+    Make Your Order
+  </a>
+</header>
